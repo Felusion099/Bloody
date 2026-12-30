@@ -1,0 +1,21 @@
+namespace blo
+
+// 0 running, 1 suspend. Never discard live forms automatically.
+@export("blo_sleep")
+pub fn sleep(mode: u32, load: u32, idle: u32, guarded: u32) -> u32 {
+    if guarded != 0 || mode == 0 { return 0 }
+    let delay: u32 = if mode == 2 || load >= 90 { 4 } else if load >= 80 { 20 } else { 120 }
+    if idle >= delay { 1 } else { 0 }
+}
+
+@export("blo_cadence")
+pub fn cadence(live: u32, mode: u32) -> u32 {
+    if live < 2 || mode == 0 { return 30000 }
+    if mode == 2 { return 2000 }
+    5000
+}
+test "guarded pages stay live" {
+    assert sleep(2, 95, 300, 1) == 0
+    assert sleep(1, 81, 21, 0) == 1
+    assert sleep(0, 99, 300, 0) == 0
+}

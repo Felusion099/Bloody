@@ -1,0 +1,61 @@
+namespace blo
+
+// Device independent horizontal split with a minimum content constraint.
+@export("blo_rail")
+pub fn rail(width: u32, compact: u32, dense: u32) -> u32 {
+    if compact != 0 || width < 850 { return 60 }
+    let goal: u32 = if dense != 0 { 220 } else { 260 }
+    if width < 1160 { return 198 }
+    goal
+}
+
+@export("blo_center")
+pub fn center(width: u32, preferred: u32, gutter: u32) -> u32 {
+    if gutter > width / 2 { return 0 }
+    let space = width - gutter * 2
+    if space < preferred { space } else { preferred }
+}
+
+@export("blo_hit")
+pub fn hit(bounds: [i32], x: i32, y: i32) -> u32 {
+    let count = bounds.len() / 4
+    for k in 0..count {
+        let i = (count - k - 1) * 4
+        if x >= bounds[i] && y >= bounds[i+1] && x < bounds[i+2] && y < bounds[i+3] {
+            return (count-k).to_u32()
+        }
+    }
+    0
+}
+
+// Fixed point ease-out, monotonic and independent of screen refresh.
+@export("blo_tween")
+pub fn tween(elapsed: u32, duration: u32) -> u32 {
+    if duration == 0 || elapsed >= duration { return 1000 }
+    let left = 1000 - elapsed.to_u64() * 1000 / duration.to_u64()
+    (1000 - left * left * left / 1000000).to_u32()
+}
+
+@export("blo_scroll")
+pub fn scroll(current: i32, delta: i32, full: i32, visible: i32) -> i32 {
+    let target = current.to_i64() + delta.to_i64()
+    if target < 0 || full <= visible { return 0 }
+    let end = full - visible
+    if target > end.to_i64() { return end }
+    target.to_i32()
+}
+
+test "small windows preserve viewport" {
+    assert rail(730, 0, 0) == 60
+    assert center(420, 560, 32) == 356
+    assert center(0, 80, 50) == 0
+}
+test "animation has bounded end" {
+    assert tween(0, 120) == 0
+    assert tween(60, 120) == 875
+    assert tween(200, 120) == 1000
+}
+test "scroll clamps" {
+    assert scroll(20, -80, 200, 40) == 0
+    assert scroll(20, 400, 200, 40) == 160
+}
