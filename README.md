@@ -48,11 +48,15 @@ The [Gallery example](gallery.cpp) derives from `blo::Window`. Its `draw()` meth
 
 ## Install
 
-**Alpha source is available now.** The packaged Windows ZIP is pending upload. [Build from source](#build-from-source) or check [Releases](https://github.com/Felusion099/Bloody/releases) for updates.
+Check [Releases](https://github.com/Felusion099/Bloody/releases) for the alpha assets. If no packages are listed yet, [build from source](#build-from-source).
 
 Requires Windows x64 and a processor with AVX2. The ZIP includes Chromium.
 
-1. Once available, download `Bloody-v0.1.0-alpha.1-windows-x64.zip` from [Releases](https://github.com/Felusion099/Bloody/releases). GitHub’s **Code → Download ZIP** contains source files only.
+**Windows Setup** · Run `Bloody-Setup-v0.1.0-alpha.1-windows-x64.exe`. Open **Start → Bloody → Check for Bloody updates** to look for newer installers. Updates require your approval. [Installer and update guide](installer/README.md)
+
+**Portable ZIP**
+
+1. Download `Bloody-v0.1.0-alpha.1-windows-x64.zip` from [Releases](https://github.com/Felusion099/Bloody/releases). GitHub’s **Code → Download ZIP** contains source files only.
 2. Right-click the download, choose **Extract All**, then open **Bloody-Alpha**.
 3. Double-click **Bloody.exe**. Keep the DLLs and folders beside it. To put it on your desktop, create a shortcut.
 
