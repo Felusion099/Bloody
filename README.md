@@ -2,18 +2,44 @@
 
 <img src="./bloody-neon.png" width="100%" alt="Bloody">
 
-**A native Windows browser that waits until you open a website to start Chromium.**
+**Bloody is a Windows browser built on BLO, our new native GUI framework.**
 
-[![Windows x64 alpha](https://img.shields.io/badge/Windows_x64-View_alpha_releases-C51440?style=for-the-badge)](https://github.com/Felusion099/Bloody/releases)
+Blood calculates the layout. BLO Engine draws the interface. Chromium renders the web.
+
+[![Windows x64 alpha](https://img.shields.io/badge/Windows_x64-Alpha_source-C51440?style=for-the-badge)](#build-from-source)
 [![Benchmarks](https://img.shields.io/badge/Native_home-89–100_MiB-362533?style=for-the-badge)](BENCHMARKS.md)
 
-[Install](#install) · [Shortcuts](GUIDE.md) · [How it works](#how-it-works) · [Build](#build-from-source) · [Feedback](https://github.com/Felusion099/Bloody/issues)
+[Explore BLO](#meet-blo) · [Install](#install) · [Shortcuts](GUIDE.md) · [How it works](#how-it-works) · [Build](#build-from-source) · [Feedback](https://github.com/Felusion099/Bloody/issues)
 
 </div>
 
 ![Bloody's native Windows home screen](./home.png)
 
-<img src="./pulse.svg" width="100%" alt="Native home → Open a site → Chromium starts">
+[Open full-size screenshots](./home.png) · [Customize](./settings.png) · [Search](./focused.png)
+
+## Meet BLO
+
+![BLO framework and an illustration of the standalone component gallery](docs/gallery.svg)
+
+We built **BLO** to draw and operate Bloody’s sidebar, address field, home screen and settings. You can try the same controls in a second program that runs without a web engine.
+
+| Component | What it does | Source |
+| --- | --- | --- |
+| **BLO** | Routes Windows events, manages focus and text input, and provides buttons, menus, toggles and sliders. | [blo.hpp](blo.hpp) |
+| **BLO Engine** | Draws shapes and wallpaper with Direct2D, lays out text with DirectWrite and repaints damaged regions. | [engine.hpp](engine.hpp) |
+| **Blood** | Compiles layout, hit testing and tab sleep rules into `blo.dll`. | [Layout](layout.blood) · [Lifecycle](lifecycle.blood) |
+| **Bloody** | Connects the native interface to tabs, bookmarks, history and settings. | [App](bloody.hpp) · [Views](design.inl) |
+| **Chromium Embedded Framework** | Loads websites, runs JavaScript and manages the HTTP cache inside the page area. | [Adapter](chromium.hpp) |
+
+### Try BLO on its own
+
+After steps 1 and 2 in the [build guide](BUILD.md), run `build.cmd gallery` from the staged source directory. Launch **Gallery.exe** beside **blo.dll**. Edit the button label, toggle the background, drag the intensity slider and select a new accent from the native menu.
+
+The [Gallery example](gallery.cpp) derives from `blo::Window`. Its `draw()` method paints controls. The `click()` and `submit()` methods update state and call `redraw()`.
+
+### Inside the browser
+
+![BLO controls and BLO Engine produce the native home screen](pulse.svg)
 
 | Vertical tabs | Native controls | Background tabs |
 | --- | --- | --- |
@@ -21,9 +47,11 @@
 
 ## Install
 
+**Alpha source is available now.** The packaged Windows ZIP is pending upload. [Build from source](#build-from-source) or check [Releases](https://github.com/Felusion099/Bloody/releases) for updates.
+
 Requires Windows x64 and a processor with AVX2. The ZIP includes Chromium.
 
-1. Download `Bloody-v0.1.0-alpha.1-windows-x64.zip` from [Releases](https://github.com/Felusion099/Bloody/releases). GitHub’s **Code → Download ZIP** contains source files only.
+1. Once available, download `Bloody-v0.1.0-alpha.1-windows-x64.zip` from [Releases](https://github.com/Felusion099/Bloody/releases). GitHub’s **Code → Download ZIP** contains source files only.
 2. Right-click the download, choose **Extract All**, then open **Bloody-Alpha**.
 3. Double-click **Bloody.exe**. Keep the DLLs and folders beside it. To put it on your desktop, create a shortcut.
 
@@ -63,14 +91,23 @@ Change the wallpaper, accent, clock and search engine in Settings. Drag tabs to 
 
 ## How it works
 
+![BLO opens a window, Blood lays out controls and BLO Engine draws home. Entering a URL starts Chromium.](docs/flow.svg)
+
 1. **The window opens.** C++ and Win32 handle input. Direct2D draws the shell and DirectWrite lays out text. A worker decodes the wallpaper.
 2. **Blood calculates layout and tab behavior.** [Layout](layout.blood) and [lifecycle](lifecycle.blood) compile into blo.dll. They handle geometry, hit testing, animation timing and memory-pressure decisions.
 3. **You open a site.** The [Chromium adapter](chromium.hpp) starts the bundled Chromium Embedded Framework on demand. Chromium renders websites, runs JavaScript and manages the HTTP cache.
-4. **You switch tabs.** Right-click a quiet tab and select **Allow sleep**. Game mode requests a freeze after about 4 seconds in the background. Balanced waits up to 120 seconds before polling delays. Active and pinned tabs stay awake. Leave sleep off for calls, games and unsaved work.
+
+### Which tabs can sleep?
+
+![Active and pinned tabs stay awake. Game waits four seconds. Balanced waits four to 120 seconds.](docs/sleep.svg)
+
+**You switch tabs.** Right-click a quiet tab and select **Allow sleep**. Game mode requests a freeze after about 4 seconds in the background. Balanced waits up to 120 seconds before polling delays. Active and pinned tabs stay awake. Leave sleep off for calls, games and unsaved work.
 
 Game mode changes background activity. It cannot guarantee higher FPS. Only trusted unpacked extensions are supported experimentally. Store installs and cloud sync are unavailable. Read the [usage and privacy guide](GUIDE.md).
 
 ## Alpha measurements
+
+![Summed working sets for the native home, a local page and two live views](docs/memory.svg)
 
 Intel Core i3-1115G4 · Intel UHD · clean test profile · summed Windows working sets
 
@@ -86,6 +123,12 @@ First local navigation took 3,406 ms including engine startup. The next took 47 
 
 Run `.\stage.ps1` from the checkout in PowerShell to arrange files under `build`. Follow [BUILD.md](BUILD.md) with that directory as the application root. Generate the Blood header, import library and DLL in step 2. Only the packaged release includes those generated files. The standalone Gallery target lets you test the native controls without loading Chromium.
 
+## Credits
+
+Thanks to **Anomaly**, the team behind [OpenCode](https://github.com/anomalyco/opencode) and the [Blood programming language](https://github.com/anomalyco/blood). Bloody uses Blood alongside C++20. The [Blood license](Blood-LICENSE.txt) covers the upstream Blood project.
+
+Bloody and BLO are independent projects. Website rendering comes from the [Chromium Embedded Framework](https://github.com/chromiumembedded/cef) and [Chromium](https://www.chromium.org/).
+
 ## Report a problem
 
 [Open an issue](https://github.com/Felusion099/Bloody/issues/new) with the version, Windows build, steps to reproduce and expected result. For game performance include the GPU, resolution, graphics preset and a repeatable scene. Remove personal details from screenshots and links.
@@ -93,4 +136,4 @@ Run `.\stage.ps1` from the checkout in PowerShell to arrange files under `build`
 
 ---
 
-**Share Bloody** · [#BloodyBrowser](https://github.com/Felusion099/Bloody) · [#Windows](https://github.com/topics/windows) · [#Chromium](https://github.com/topics/chromium) · [#Direct2D](https://github.com/topics/direct2d)
+**Share Bloody** · [#BLO](#meet-blo) · [#BloodLang](https://github.com/anomalyco/blood) · [#BloodyBrowser](https://github.com/Felusion099/Bloody) · [#Windows](https://github.com/topics/windows) · [#Chromium](https://github.com/topics/chromium) · [#Direct2D](https://github.com/topics/direct2d)
