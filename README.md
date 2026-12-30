@@ -4,7 +4,7 @@
 
 **Bloody is a Windows browser built on BLO, our new native GUI framework.**
 
-Blood calculates the layout. BLO Engine draws the interface. Chromium renders the web.
+From the first tab to the last pixel of the sidebar, **BLO** draws the browser interface. Open a website and Chromium draws the page.
 
 [![Windows x64 alpha](https://img.shields.io/badge/Windows_x64-Alpha_source-C51440?style=for-the-badge)](#build-from-source)
 [![Benchmarks](https://img.shields.io/badge/Native_home-89–100_MiB-362533?style=for-the-badge)](BENCHMARKS.md)
@@ -14,6 +14,8 @@ Blood calculates the layout. BLO Engine draws the interface. Chromium renders th
 </div>
 
 ![Bloody's native Windows home screen](./home.png)
+
+[![BLO controls → BLO Engine → Bloody home screen](docs/blo-ui.svg)](#meet-blo)
 
 [Open full-size screenshots](./home.png) · [Customize](./settings.png) · [Search](./focused.png)
 
@@ -39,7 +41,6 @@ The [Gallery example](gallery.cpp) derives from `blo::Window`. Its `draw()` meth
 
 ### Inside the browser
 
-![BLO controls and BLO Engine produce the native home screen](pulse.svg)
 
 | Vertical tabs | Native controls | Background tabs |
 | --- | --- | --- |
