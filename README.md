@@ -1,22 +1,29 @@
 <div align="center">
 
-# Bloody
+<img src="./bloody-neon.png" width="100%" alt="Bloody">
 
-**A native Windows browser with vertical tabs and a home screen that opens before Chromium starts.**
+**A native Windows browser that waits until you open a website to start Chromium.**
 
-**Windows x64 · Alpha · Source available · Packaged download pending**
+[![Windows x64 alpha](https://img.shields.io/badge/Windows_x64-View_alpha_releases-C51440?style=for-the-badge)](https://github.com/Felusion099/Bloody/releases)
+[![Benchmarks](https://img.shields.io/badge/Native_home-89–100_MiB-362533?style=for-the-badge)](BENCHMARKS.md)
 
-[v0.1.0-alpha.1](https://github.com/Felusion099/Bloody/releases) · [Install](#install) · [Controls](GUIDE.md) · [Benchmarks](BENCHMARKS.md) · [Build](#build-from-source)
-
-![Bloody home screen with vertical tabs, shortcuts and a mountain wallpaper](home.png)
+[Install](#install) · [Shortcuts](GUIDE.md) · [How it works](#how-it-works) · [Build](#build-from-source) · [Feedback](https://github.com/Felusion099/Bloody/issues)
 
 </div>
+
+![Bloody's native Windows home screen](./home.png)
+
+<img src="./pulse.svg" width="100%" alt="Native home → Open a site → Chromium starts">
+
+| Vertical tabs | Native controls | Background tabs |
+| --- | --- | --- |
+| Group, pin and reorder pages. Collapse the sidebar with **Ctrl+B**. | Change the wallpaper, accent and clock without opening a web page. | Choose which tabs can sleep and toggle Game mode with **Ctrl+G**. |
 
 ## Install
 
 Requires Windows x64 and a processor with AVX2. The ZIP includes Chromium.
 
-1. Once published, download `Bloody-v0.1.0-alpha.1-windows-x64.zip` from [Releases](https://github.com/Felusion099/Bloody/releases). GitHub’s **Code → Download ZIP** contains source files only.
+1. Download `Bloody-v0.1.0-alpha.1-windows-x64.zip` from [Releases](https://github.com/Felusion099/Bloody/releases). GitHub’s **Code → Download ZIP** contains source files only.
 2. Right-click the download, choose **Extract All**, then open **Bloody-Alpha**.
 3. Double-click **Bloody.exe**. Keep the DLLs and folders beside it. To put it on your desktop, create a shortcut.
 
@@ -82,3 +89,8 @@ Run `.\stage.ps1` from the checkout in PowerShell to arrange files under `build`
 ## Report a problem
 
 [Open an issue](https://github.com/Felusion099/Bloody/issues/new) with the version, Windows build, steps to reproduce and expected result. For game performance include the GPU, resolution, graphics preset and a repeatable scene. Remove personal details from screenshots and links.
+
+
+---
+
+**Share Bloody** · [#BloodyBrowser](https://github.com/Felusion099/Bloody) · [#Windows](https://github.com/topics/windows) · [#Chromium](https://github.com/topics/chromium) · [#Direct2D](https://github.com/topics/direct2d)
