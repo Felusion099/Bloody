@@ -2,22 +2,82 @@
 
 <img src="./bloody-neon.png" width="100%" alt="Bloody">
 
-**Bloody is a Windows browser built on BLO, our new native GUI framework.**
+### A Windows browser built on BLO
 
-From the first tab to the last pixel of the sidebar, **BLO** draws the browser interface. Open a website and Chromium draws the page.
+Vertical tabs, a customizable home screen and a native interface written with C++ and Blood.
 
-[![Windows x64 alpha](https://img.shields.io/badge/Windows_x64-Alpha_source-C51440?style=for-the-badge)](#build-from-source)
-[![Benchmarks](https://img.shields.io/badge/Native_home-89–100_MiB-362533?style=for-the-badge)](BENCHMARKS.md)
+<a href="https://github.com/Felusion099/Bloody/releases"><img src="./docs/releases.svg" width="32%" alt="Alpha releases"></a>
+<a href="#meet-blo"><img src="./docs/framework.svg" width="32%" alt="Explore BLO"></a>
+<a href="#alpha-measurements"><img src="./docs/bench.svg" width="32%" alt="Benchmarks"></a>
 
-[Explore BLO](#meet-blo) · [Install](#install) · [Shortcuts](GUIDE.md) · [How it works](#how-it-works) · [Build](#build-from-source) · [Feedback](https://github.com/Felusion099/Bloody/issues)
+[Install](#install) &nbsp; · &nbsp; [Shortcuts](GUIDE.md) &nbsp; · &nbsp; [How it works](#how-it-works) &nbsp; · &nbsp; [Build](#build-from-source) &nbsp; · &nbsp; [Report a bug](https://github.com/Felusion099/Bloody/issues/new)
 
 </div>
 
-![Bloody's native Windows home screen](./home.png)
+## Welcome to Bloody
+
+[![Welcome to Bloody with Start browsing and Personalize first on a crimson mountain backdrop](docs/intro.png)](docs/intro.png)
+
+*The original welcome screen from the design preview. The current BLO alpha opens directly on the home screen.*
+
+| **Home** · Vertical tabs | **Search** · Quick shortcuts | **Settings** · Make it yours |
+| :---: | :---: | :---: |
+| [![Home](home.png)](home.png) | [![Search](focused.png)](focused.png) | [![Settings](settings.png)](settings.png) |
 
 [![BLO controls → BLO Engine → Bloody home screen](docs/blo-ui.svg)](#meet-blo)
 
-[Open full-size screenshots](./home.png) · [Customize](./settings.png) · [Search](./focused.png)
+## Install
+
+**Windows x64 · AVX2 required · Chromium included**
+
+Open [GitHub Releases](https://github.com/Felusion099/Bloody/releases) and look under **Assets**. If the alpha is still in draft, [build from source](#build-from-source). GitHub’s **Code → Download ZIP** contains source files only.
+
+| Choose | Get started |
+| --- | --- |
+| **Windows Setup** · 142.5 MiB | Run the setup EXE. Launch Bloody from Start. Use **Check for Bloody updates** to find newer versions. |
+| **Portable ZIP** · 167.1 MiB | Choose **Extract All**, open **Bloody-Alpha** and run **Bloody.exe**. Keep the folder intact. |
+
+[Installer and update guide](installer/README.md) · [Controls and privacy](GUIDE.md)
+
+> [!WARNING]
+> This unsigned alpha has no automatic security updates. Use it for testing. Save your work before closing because session restore remembers URLs but loses unfinished forms.
+
+<details>
+<summary>Verify the alpha.1 downloads with SHA-256</summary>
+
+Run `Get-FileHash .\filename -Algorithm SHA256` in PowerShell, replacing `filename` with the downloaded file. Compare against the original builds below.
+
+```text
+Bloody-Setup-v0.1.0-alpha.1-windows-x64.exe
+1973f8307d4662810e75a891ccb0acbd5ecbb7e538c95750ad35d8a38abb71aa
+
+Bloody-v0.1.0-alpha.1-windows-x64.zip
+f8aa5847ea1ee2c27824ceaf59b1ae5273691a71e398ae09aaed70359808a1c5
+```
+
+</details>
+
+## Inside the browser
+
+[![Bloody home with vertical tabs, shortcuts and the mountain wallpaper](home.png)](home.png)
+
+Press **Ctrl+L** to search or enter a URL. **Ctrl+B** folds the sidebar away. Drag tabs to reorder them, or right-click to pin and group them.
+
+<details>
+<summary>Customize your workspace and see keyboard shortcuts</summary>
+
+Choose a wallpaper, accent, clock and search engine in Settings.
+
+![Native customization panel](settings.png)
+
+| Action | Shortcut |
+| --- | --- |
+| Open or close a tab | Ctrl+T / Ctrl+W |
+| Bookmark a page | Ctrl+D |
+| History or downloads | Ctrl+H / Ctrl+J |
+| Toggle Game and Balanced modes | Ctrl+G |
+
+</details>
 
 ## Meet BLO
 
@@ -38,61 +98,6 @@ We built **BLO** to draw and operate Bloody’s sidebar, address field, home scr
 After steps 1 and 2 in the [build guide](BUILD.md), run `build.cmd gallery` from the staged source directory. Launch **Gallery.exe** beside **blo.dll**. Edit the button label, toggle the background, drag the intensity slider and select a new accent from the native menu.
 
 The [Gallery example](gallery.cpp) derives from `blo::Window`. Its `draw()` method paints controls. The `click()` and `submit()` methods update state and call `redraw()`.
-
-### Inside the browser
-
-
-| Vertical tabs | Native controls | Background tabs |
-| --- | --- | --- |
-| Group, pin and reorder pages. Collapse the sidebar with **Ctrl+B**. | Change the wallpaper, accent and clock without opening a web page. | Choose which tabs can sleep and toggle Game mode with **Ctrl+G**. |
-
-## Install
-
-Check [Releases](https://github.com/Felusion099/Bloody/releases) for the alpha assets. If no packages are listed yet, [build from source](#build-from-source).
-
-Requires Windows x64 and a processor with AVX2. The ZIP includes Chromium.
-
-**Windows Setup** · Run `Bloody-Setup-v0.1.0-alpha.1-windows-x64.exe`. Open **Start → Bloody → Check for Bloody updates** to look for newer installers. Updates require your approval. [Installer and update guide](installer/README.md)
-
-**Portable ZIP**
-
-1. Download `Bloody-v0.1.0-alpha.1-windows-x64.zip` from [Releases](https://github.com/Felusion099/Bloody/releases). GitHub’s **Code → Download ZIP** contains source files only.
-2. Right-click the download, choose **Extract All**, then open **Bloody-Alpha**.
-3. Double-click **Bloody.exe**. Keep the DLLs and folders beside it. To put it on your desktop, create a shortcut.
-
-Press **Ctrl+L**, type an address and press **Enter**. The first website takes longer while Chromium starts.
-
-> [!WARNING]
-> This unsigned alpha has no automatic security updater. Use it for testing and keep sensitive accounts in an up-to-date browser. Save your work before closing. Session restore remembers URLs but loses unfinished forms.
-
-<details>
-<summary>Verify the download</summary>
-
-In PowerShell from the download folder, run `Get-FileHash .\Bloody-v0.1.0-alpha.1-windows-x64.zip -Algorithm SHA256`. Compare the result with
-
-`f8aa5847ea1ee2c27824ceaf59b1ae5273691a71e398ae09aaed70359808a1c5`
-
-</details>
-
-## Make it yours
-
-Change the wallpaper, accent, clock and search engine in Settings. Drag tabs to reorder them, right-click to group or pin them, and use **Ctrl+B** to collapse the sidebar.
-
-![Native settings panel](settings.png)
-
-<details>
-<summary>See the focused search field</summary>
-
-![Search field with the dark rectangle fixed](focused.png)
-
-</details>
-
-| Action | Shortcut |
-| --- | --- |
-| Open or close a tab | Ctrl+T / Ctrl+W |
-| Bookmark a page | Ctrl+D |
-| History or downloads | Ctrl+H / Ctrl+J |
-| Toggle Game and Balanced modes | Ctrl+G |
 
 ## How it works
 
