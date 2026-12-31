@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./bloody-neon.png" width="100%" alt="Bloody">
+<img src="./docs/bloody-masthead.svg" width="100%" alt="Bloody">
 
 ### A Windows browser built on BLO
 
