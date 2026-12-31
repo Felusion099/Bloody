@@ -6,7 +6,7 @@
 
 Vertical tabs, a customizable home screen and a native interface written with C++ and Blood.
 
-<a href="https://github.com/Felusion099/Bloody/releases"><img src="./docs/releases.svg" width="32%" alt="Alpha releases"></a>
+[![Download Bloody](https://img.shields.io/badge/DOWNLOAD-BLOODY_RELEASES-cf2349?style=for-the-badge)](https://github.com/Felusion099/Bloody/releases)
 <a href="#meet-blo"><img src="./docs/framework.svg" width="32%" alt="Explore BLO"></a>
 <a href="#alpha-measurements"><img src="./docs/bench.svg" width="32%" alt="Benchmarks"></a>
 
@@ -18,7 +18,7 @@ Vertical tabs, a customizable home screen and a native interface written with C+
 
 [![Welcome to Bloody with Start browsing and Personalize first on a crimson mountain backdrop](docs/intro.png)](docs/intro.png)
 
-*The original welcome screen from the design preview. The current BLO alpha opens directly on the home screen.*
+*The original welcome screen from the design preview. Current builds open directly on the home screen.*
 
 | **Home** · Vertical tabs | **Search** · Quick shortcuts | **Settings** · Make it yours |
 | :---: | :---: | :---: |
