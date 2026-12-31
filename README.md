@@ -6,11 +6,19 @@
 
 Native Windows controls, an adaptable workspace, local voice and a developer toolbox.
 
-[![Download Bloody](https://img.shields.io/badge/DOWNLOAD-BLOODY_RELEASES-cf2349?style=for-the-badge)](https://github.com/Felusion099/Bloody/releases)
+<a href="https://github.com/Felusion099/Bloody/releases"><img src="./docs/releases.svg" width="32%" alt="Download Bloody"></a>
+<a href="#inside-blo"><img src="./docs/framework.svg" width="32%" alt="Explore BLO"></a>
+<a href="#performance"><img src="./docs/bench.svg" width="32%" alt="Benchmarks"></a>
 
 [Install](#install) · [BLO architecture](#inside-blo) · [Developer tools](#built-for-building) · [Performance](#performance) · [Report a bug](https://github.com/Felusion099/Bloody/issues)
 
 </div>
+
+## Welcome to Bloody
+
+[![Welcome screen from the earlier Bloody design preview](docs/intro.png)](docs/intro.png)
+
+*The earlier welcome-screen design. Current builds open on the home screen.*
 
 ## A workspace that fits
 
@@ -31,7 +39,11 @@ Open **[Bloody Releases](https://github.com/Felusion099/Bloody/releases)** and d
 
 Windows builds are unsigned. The Android preview uses a development signing key. The standalone Windows EXE unpacks its bundled files on first launch.
 
+[![BLO controls, BLO Engine and the Bloody home screen](docs/blo-ui.svg)](#inside-blo)
+
 ## Inside BLO
+
+![BLO native controls and standalone Gallery illustration](docs/gallery.svg)
 
 BLO is the native interface layer behind Bloody. Its controls and paint loop keep the browser's home screen independent of the web renderer.
 
@@ -45,6 +57,10 @@ BLO is the native interface layer behind Bloody. Its controls and paint loop kee
 
 The repository currently contains the earlier CEF-based BLO source. The newer WebView2-based package is distributed through Releases when published.
 
+![A browser startup flow for the earlier CEF-based BLO build](docs/flow.svg)
+
+The diagram above illustrates the earlier CEF build. In the current Windows preview, WebView2 starts when you first open a site.
+
 ## Built for building
 
 - **Terminal** — Open Bloody's local command panel or launch your preferred terminal application.
@@ -55,6 +71,8 @@ The repository currently contains the earlier CEF-based BLO source. The newer We
 - **Capture** — Save screenshots and short voice recordings. Window recording and video trimming use a separately supplied FFmpeg executable.
 
 ## Performance
+
+![Tab sleep in Bloody](docs/sleep.svg)
 
 The native home screen loads before WebView2. Game and Efficiency modes can sleep eligible background tabs. Unloading is opt-in and reloads the page when selected.
 
