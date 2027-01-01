@@ -16,17 +16,28 @@ Native Windows controls, an adaptable workspace, local voice and a developer too
 
 ## Welcome to Bloody
 
-[![Welcome screen from the earlier Bloody design preview](docs/intro.png)](docs/intro.png)
+[![Bloody intro video preview](docs/gallery/intro.jpg)](https://github.com/Felusion099/Bloody/blob/main/docs/gallery/intro.mp4)
 
-*The earlier welcome-screen design. Current builds open on the home screen.*
+[Watch the intro preview](https://github.com/Felusion099/Bloody/blob/main/docs/gallery/intro.mp4)
 
-## A workspace that fits
+## Windows gallery
 
-![Bloody's dark search engine picker, with provider icons](docs/current-search.png)
+| New tab | Preferences |
+| --- | --- |
+| ![Bloody new tab](docs/gallery/home.jpg) | ![Layout previews and startup settings](docs/gallery/preferences.jpg) |
+| **Live wallpaper** | **Docked terminal** |
+| ![Local video wallpaper](docs/gallery/wallpaper.jpg) | ![Terminal docked in Bloody](docs/gallery/terminal.jpg) |
 
-Choose from seven search engines using the themed picker. Move the tab dock to the bottom or keep it on the left, change themes and set your own wallpaper.
+<details>
+<summary>See the welcome screen and theme palette</summary>
 
-![Bloody with its bottom tab dock](docs/current-dock.png)
+![Bloody welcome screen](docs/gallery/welcome.jpg)
+
+![All eight Bloody theme accents](docs/gallery/themes.jpg)
+
+Choose Blood, Iris, Ember, Tide, Glacier, Amber, Rose, or Sage in **Preferences → Appearance**. **Wallpaper** has its own section for pictures, local videos, and ambient motion.
+
+</details>
 
 ## Install
 
